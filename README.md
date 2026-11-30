@@ -46,18 +46,33 @@ that building carbon under eucalypts raises storage slightly while cutting
 effective infiltration rate substantially.
 
 The retention term uses the meta-analytic slopes of Minasny & McBratney
-(2018): per 1% carbon by mass, saturation rises 0.0295, field capacity 0.0161
-and wilting point 0.0017 in volumetric water content. Because saturation rises
-nearly twice as fast as field capacity, event room gains 2.78 mm per 100 mm of
-soil — more than twice the 1.16 mm credited to available water, which is why
-the widely cited "limited effect" result is less discouraging for rehydration
-than for irrigation. The `multiplier` spans the published disagreement, from
-1.0 at the meta-analytic slope to 2.59 at the intact-core slope of Bagnall et
-al. (2022).
+(2018): per 1% carbon by mass, field capacity rises 0.0161 and wilting point
+only 0.0017 in volumetric water content. The `multiplier` spans the published
+disagreement, from 1.0 at the meta-analytic slope to 2.59 at the intact-core
+slope of Bagnall et al. (2022).
+
+**The saturation slope is off by default.** Carbon does raise total porosity,
+mostly by lowering bulk density, and that is much of what the published 0.0295
+coefficient measures across a cross-section of soils. But where saturation is
+derived from a *measured* bulk density — as `from_slga` does from SLGA's `BDW`
+layer — the carbon effect is already inside the measurement, and adding the
+slope on top counts it twice. With porosity held at its measured value, carbon
+does not add room; it **moves room from the draining band into the holding
+band**, about 1.44 mm per 100 mm per 1% carbon.
+
+That is the right behaviour for this objective, and the rainfall record says
+why. Over twenty years at Avonside, 54% of wet days deliver under 2 mm and 88%
+under 10 mm, the latter carrying 46% of annual rainfall. A sponge increment of
+one or two millimetres is a large fraction of a typical event — comparable to
+dew, or to what a canopy intercepts — even though it is negligible against a
+design storm. Carbon is a lever on the many small events, not on the rare
+large one.
 
 ```python
 from pysoilwater import CarbonEffect
-wetter = CarbonEffect(multiplier=1.0).apply(p, soc_g_kg=20, soc_reference_g_kg=10, clay=0.25)
+eff = CarbonEffect(multiplier=1.0)
+wetter = eff.apply(p, soc_g_kg=20, soc_reference_g_kg=10, clay=0.25)
+eff.store_gain_mm(p, soc_g_kg=20, soc_reference_g_kg=10, clay=0.25)
 ```
 
 The repellency term replaces the usual fixed multiplier on conductivity under
@@ -70,6 +85,27 @@ m = RepellencyModel(theta_lower=0.18, theta_upper=0.23, severity=0.55)
 m.step(0.02); m.factor(0.20)   # 0.67 — dried out, still shedding
 m.reset(); m.step(0.30); m.factor(0.20)   # 1.00 — same water content, wettable
 ```
+
+## Litter: a store, a shield and a valve
+
+`LitterLayer` holds the three things ground cover does to water, because they
+do not point the same way. It **stores** rain and returns it to the air, which
+subtracts from infiltration on exactly the small events that matter most. It
+**shields** the surface from raindrop impact, suppressing the seal that forms
+within minutes on bare dispersive ground. And it **gates** infiltration
+through its own wetness, since dry litter is repellent and the repellency
+belongs to the litter rather than to the soil beneath it.
+
+```python
+from pysoilwater import LitterLayer
+lay = LitterLayer(mass_t_ha=5.0, cover_fraction=0.8)
+throughfall, factor = lay.step(rainfall_mm=10.0, evaporation_mm=0.0,
+                               sealing_susceptibility=1.0)
+```
+
+The shield and the valve work against each other on purpose. Whether more
+litter helps or hurts in a given storm depends on how dry it was beforehand,
+and that should be a model result rather than an assumption.
 
 ## Soil thickness without depth measurements
 

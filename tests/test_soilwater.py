@@ -7,7 +7,7 @@ specific error this package was written to prevent.
 import numpy as np
 import pytest
 
-from pysoilwater import (BAGNALL_2022_MULTIPLIER, CarbonEffect,
+from pysoilwater import (BAGNALL_2022_MULTIPLIER, CarbonEffect, LitterLayer,
                          MINASNY_2018, Profile, RepellencyModel,
                          anchor_to_classes, bounds_with_depth, from_slga,
                          saxton_rawls, terrain_index)
@@ -76,17 +76,19 @@ def test_with_depth_scales_linearly():
 
 # -- carbon ------------------------------------------------------------
 def test_carbon_lifts_saturation_more_than_field_capacity():
-    """Why carbon helps event storage more than the AWC literature implies."""
+    """The published slopes, used only where porosity is not measured."""
     assert MINASNY_2018["sat"] - MINASNY_2018["fc"] > 0
     base = Profile(0.45, 0.25, 0.10, depth_m=0.15)
-    eff = CarbonEffect(threshold_g_kg=0.0, texture_scaling=False)
+    eff = CarbonEffect(adjust_saturation=True, threshold_g_kg=0.0,
+                       texture_scaling=False)
     out = eff.apply(base, soc_g_kg=20.0, soc_reference_g_kg=10.0)
     assert out.drainable > base.drainable
 
 
 def test_carbon_slope_matches_published_value():
     base = Profile(0.45, 0.25, 0.10, depth_m=1.0)
-    eff = CarbonEffect(threshold_g_kg=0.0, texture_scaling=False)
+    eff = CarbonEffect(adjust_saturation=True, threshold_g_kg=0.0,
+                       texture_scaling=False)
     out = eff.apply(base, soc_g_kg=10.0)  # +1% SOC
     assert (out.theta_sat - base.theta_sat) == pytest.approx(0.0295)
     assert (out.theta_fc - base.theta_fc) == pytest.approx(0.0161)
@@ -94,9 +96,15 @@ def test_carbon_slope_matches_published_value():
 
 
 def test_room_gain_per_percent_carbon_at_title_depth():
-    """2.78 mm per 100 mm, so 4.17 mm over the 0.15 m title median."""
+    """2.78 mm per 100 mm, so 4.17 mm over the 0.15 m title median.
+
+    The upper bound on what carbon can do, available only where porosity is
+    free to rise; with a measured bulk density the gain is zero and the
+    sponge gains instead (see ``test_store_gain_per_percent_carbon``).
+    """
     base = Profile(0.45, 0.25, 0.10, depth_m=0.15)
-    eff = CarbonEffect(threshold_g_kg=0.0, texture_scaling=False)
+    eff = CarbonEffect(adjust_saturation=True, threshold_g_kg=0.0,
+                       texture_scaling=False)
     out = eff.apply(base, soc_g_kg=10.0)
     gain = out.room_mm("wilting") - base.room_mm("wilting")
     assert gain == pytest.approx(4.17, abs=0.01)
@@ -112,8 +120,9 @@ def test_threshold_suppresses_effect_in_poor_soil():
 def test_multiplier_spans_the_published_disagreement():
     assert BAGNALL_2022_MULTIPLIER == pytest.approx(2.586, abs=0.01)
     base = Profile(0.45, 0.25, 0.10, depth_m=0.15)
-    lo = CarbonEffect(multiplier=1.0, threshold_g_kg=0.0, texture_scaling=False)
-    hi = CarbonEffect(multiplier=BAGNALL_2022_MULTIPLIER,
+    lo = CarbonEffect(multiplier=1.0, adjust_saturation=True,
+                      threshold_g_kg=0.0, texture_scaling=False)
+    hi = CarbonEffect(multiplier=BAGNALL_2022_MULTIPLIER, adjust_saturation=True,
                       threshold_g_kg=0.0, texture_scaling=False)
     g_lo = lo.apply(base, 10.0).room_mm("wilting") - base.room_mm("wilting")
     g_hi = hi.apply(base, 10.0).room_mm("wilting") - base.room_mm("wilting")
@@ -242,3 +251,98 @@ def test_anchoring_is_monotone():
 def test_anchor_depths_must_increase():
     with pytest.raises(ValueError):
         anchor_to_classes(np.linspace(0, 1, 100), [(5, 0.4), (95, 0.1)])
+
+
+# -- carbon: saturation is not adjusted by default ---------------------
+def test_saturation_untouched_by_default():
+    """Porosity from a measured bulk density already carries the carbon."""
+    base = Profile(0.469, 0.216, 0.087, depth_m=0.15)
+    out = CarbonEffect(threshold_g_kg=0.0, texture_scaling=False).apply(
+        base, soc_g_kg=10.0)
+    assert out.theta_sat == pytest.approx(base.theta_sat)
+    assert out.theta_fc > base.theta_fc
+
+
+def test_saturation_shifts_only_when_asked():
+    base = Profile(0.469, 0.216, 0.087, depth_m=0.15)
+    out = CarbonEffect(adjust_saturation=True, threshold_g_kg=0.0,
+                       texture_scaling=False).apply(base, soc_g_kg=10.0)
+    assert (out.theta_sat - base.theta_sat) == pytest.approx(0.0295)
+
+
+def test_carbon_moves_room_from_draining_to_holding():
+    """With porosity fixed, carbon converts drainable space into sponge."""
+    base = Profile(0.469, 0.216, 0.087, depth_m=0.15)
+    out = CarbonEffect(threshold_g_kg=0.0, texture_scaling=False).apply(
+        base, soc_g_kg=10.0)
+    assert out.plant_available > base.plant_available
+    assert out.drainable < base.drainable
+    assert (out.drainable + out.plant_available + out.theta_wp
+            == pytest.approx(base.theta_sat))
+
+
+def test_store_gain_per_percent_carbon():
+    """1.44 mm per 100 mm, so 2.16 mm over the 0.15 m title median."""
+    base = Profile(0.469, 0.216, 0.087, depth_m=0.15)
+    eff = CarbonEffect(threshold_g_kg=0.0, texture_scaling=False)
+    assert eff.store_gain_mm(base, soc_g_kg=10.0) == pytest.approx(2.16, abs=0.01)
+
+
+# -- litter ------------------------------------------------------------
+def test_litter_capacity_scales_with_mass():
+    assert LitterLayer(mass_t_ha=10.0).capacity_mm > LitterLayer(mass_t_ha=2.0).capacity_mm
+
+
+def test_litter_intercepts_a_small_event_entirely():
+    lay = LitterLayer(mass_t_ha=5.0, capacity_mm_per_t_ha=0.4)  # 2 mm store
+    through, _ = lay.step(rainfall_mm=1.5)
+    assert through == pytest.approx(0.0)
+    assert lay.water_mm == pytest.approx(1.5)
+
+
+def test_litter_passes_the_excess_of_a_large_event():
+    lay = LitterLayer(mass_t_ha=5.0, capacity_mm_per_t_ha=0.4)
+    through, _ = lay.step(rainfall_mm=10.0)
+    assert through == pytest.approx(8.0)
+
+
+def test_partial_cover_lets_rain_past():
+    lay = LitterLayer(mass_t_ha=5.0, cover_fraction=0.5)
+    through, _ = lay.step(rainfall_mm=1.0)
+    assert through == pytest.approx(0.5)
+
+
+def test_dry_litter_throttles_infiltration_wet_litter_does_not():
+    """The shield and the valve pulling opposite ways."""
+    dry = LitterLayer(mass_t_ha=5.0, water_mm=0.0)
+    wet = LitterLayer(mass_t_ha=5.0, water_mm=2.0)
+    assert dry.infiltration_factor(1.0) < wet.infiltration_factor(1.0)
+
+
+def test_litter_shields_a_sealing_surface():
+    lay = LitterLayer(mass_t_ha=5.0, water_mm=2.0)   # wet, valve fully open
+    assert lay.infiltration_factor(sealing_susceptibility=1.0) > 1.0
+    assert lay.infiltration_factor(sealing_susceptibility=0.0) == pytest.approx(1.0)
+
+
+def test_bare_ground_has_no_shield_and_no_valve():
+    bare = LitterLayer(mass_t_ha=0.0, cover_fraction=0.0)
+    assert bare.infiltration_factor(1.0) == pytest.approx(1.0)
+
+
+def test_litter_evaporates_between_events():
+    lay = LitterLayer(mass_t_ha=5.0)
+    lay.step(rainfall_mm=2.0)
+    lay.step(rainfall_mm=0.0, evaporation_mm=1.5)
+    assert lay.water_mm == pytest.approx(0.5)
+    lay.step(rainfall_mm=0.0, evaporation_mm=10.0)
+    assert lay.water_mm == pytest.approx(0.0)   # cannot go negative
+
+
+def test_litter_validation():
+    with pytest.raises(ValueError):
+        LitterLayer(mass_t_ha=-1.0)
+    with pytest.raises(ValueError):
+        LitterLayer(cover_fraction=1.5)
+    with pytest.raises(ValueError):
+        LitterLayer(shield=2.0)

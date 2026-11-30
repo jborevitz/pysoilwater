@@ -8,6 +8,9 @@ evidence and fail in different ways:
     saturation, which is not the plant available band.
 :mod:`pysoilwater.carbon`
     An adjustable organic-carbon shift on the three retention points.
+:mod:`pysoilwater.litter`
+    The litter layer as a store, a shield against surface sealing, and a
+    repellency valve driven by its own wetness.
 :mod:`pysoilwater.repellency`
     Water repellency as a moisture-dependent state with hysteresis, which is
     the rate-limiting mechanism carbon makes *worse*.
@@ -19,6 +22,7 @@ Surface routing lives in ``pychannelform``; earthworks design lives in
 """
 
 from .carbon import CarbonEffect, MINASNY_2018, BAGNALL_2022_MULTIPLIER
+from .litter import LitterLayer
 from .repellency import RepellencyModel, bounds_with_depth, DEKKER_2001_DUNE_SAND
 from .retention import Profile, from_slga, saxton_rawls
 from .thickness import anchor_to_classes, terrain_index
@@ -27,6 +31,6 @@ __version__ = "0.1.0"
 __all__ = [
     "Profile", "from_slga", "saxton_rawls",
     "CarbonEffect", "MINASNY_2018", "BAGNALL_2022_MULTIPLIER",
-    "RepellencyModel", "bounds_with_depth", "DEKKER_2001_DUNE_SAND",
+    "LitterLayer", "RepellencyModel", "bounds_with_depth", "DEKKER_2001_DUNE_SAND",
     "terrain_index", "anchor_to_classes",
 ]

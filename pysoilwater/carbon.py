@@ -27,6 +27,26 @@ regressions, so differencing them approximates a drainable-band slope rather
 than reproducing a fitted one; ``1.61 - 0.17 = 1.44`` does not equal the
 fitted available-water slope of 1.16.
 
+**The saturation slope is off by default, and the reason is double counting.**
+Carbon does physically raise total porosity, mostly by lowering bulk density,
+and that is a large part of what the 2.95 mm coefficient measures across a
+cross-section of soils. But where saturation is derived from a *measured*
+bulk density -- as it is from SLGA's ``BDW`` layer, and as
+:func:`pysoilwater.retention.from_slga` does -- the carbon effect on porosity
+is already inside the measurement. Adding the slope on top counts it twice.
+Set ``adjust_saturation=True`` only when saturation came from somewhere that
+does not already know the carbon content.
+
+With the saturation slope off, what carbon moves is the sponge: field
+capacity up 1.61 mm per 100 mm per 1% carbon, wilting point up only 0.17, so
+the plant available band gains about 1.44 mm per 100 mm and the drainable
+band loses the same amount to it. That is the right behaviour for a soil
+whose total pore space is fixed by its measured density: carbon does not add
+room, it moves room from the draining band into the holding band. For the
+frequent small rain days that carry most of a temperate record, that shift is
+worth more than extra air space would be, because those events never come
+close to filling the profile anyway.
+
 The slope is contested, and the contest is represented here by the
 ``multiplier``. Bagnall et al. (2022, doi:10.1002/saj2.20395) measured intact
 cores across 124 long-term sites where carbon differed because management
@@ -84,9 +104,15 @@ class CarbonEffect:
     sand_factor, clay_factor:
         Endpoints of that ramp, applied at zero and unit clay fraction. The
         defaults are symmetric about 1.0 so a loam is unscaled.
+    adjust_saturation:
+        Whether to shift water content at saturation as well. Off by default
+        because saturation is normally derived from a measured bulk density
+        that already carries the carbon signal; turning it on in that case
+        double counts.
     """
 
     multiplier: float = 1.0
+    adjust_saturation: bool = False
     threshold_g_kg: float = 10.0
     texture_scaling: bool = True
     sand_factor: float = 1.3
@@ -121,8 +147,9 @@ class CarbonEffect:
         ordering ``sat >= fc >= wp`` is preserved.
         """
         d = self.scale(soc_g_kg, soc_reference_g_kg, clay)
+        sat_slope = MINASNY_2018["sat"] if self.adjust_saturation else 0.0
         sat = np.clip(np.asarray(profile.theta_sat, float)
-                      + d * MINASNY_2018["sat"], 0.0, 1.0)
+                      + d * sat_slope, 0.0, 1.0)
         fc = np.clip(np.asarray(profile.theta_fc, float)
                      + d * MINASNY_2018["fc"], 0.0, 1.0)
         wp = np.clip(np.asarray(profile.theta_wp, float)
@@ -131,3 +158,16 @@ class CarbonEffect:
         wp = np.minimum(wp, fc)
         return Profile(theta_sat=sat, theta_fc=fc, theta_wp=wp,
                        depth_m=profile.depth_m)
+
+    def store_gain_mm(self, profile: Profile, soc_g_kg,
+                      soc_reference_g_kg=0.0, clay=None):
+        """Gain in the plant available store (mm) from the carbon increment.
+
+        The quantity that matters for frequent small rain. Over the Avonside
+        record 54% of wet days deliver under 2 mm and 88% under 10 mm, the
+        latter carrying 46% of annual rainfall, so a sponge increment of a
+        millimetre or two is a large fraction of a typical event even though
+        it is negligible against a design storm.
+        """
+        after = self.apply(profile, soc_g_kg, soc_reference_g_kg, clay)
+        return after.plant_store_mm() - profile.plant_store_mm()
