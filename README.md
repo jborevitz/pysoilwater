@@ -48,7 +48,7 @@ four water bands. Ground cover sits on top and sets the intake rate;
 percolation leaves below.
 
 The farm parts differ subtly, and mostly through bulk density. Where it is
-lower, as in the Upper forest (1.29 against 1.42 on the Top farm), a smaller
+lower, as in the Upper forest (1.295 against 1.415 on the Top farm), a smaller
 share of the fine earth is solid and more is pore space — and the extra space
 is in the band that drains away, not the band plants hold: the plant band is
 34–35 mm in every part while the draining band runs from 65 to 79 mm.
