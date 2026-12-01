@@ -38,6 +38,27 @@ p.room_mm("field_capacity")   # 38.0 mm — wet winter profile
 p.plant_store_mm()            # 19.4 mm — what AWC alone would have told you
 ```
 
+## The water column at Avonside
+
+![The top 300 mm in the four Avonside farm parts beside a reference sand, loam and clay](docs/avonside_water_column_by_part.png)
+
+Each column is 300 mm of ground. Rock fragments take their share of every
+level and store nothing; the rest is fine earth, split into soil solids and
+four water bands. Ground cover sits on top and sets the intake rate;
+percolation leaves below.
+
+The farm parts differ subtly, and mostly through bulk density. Where it is
+lower, as in the Upper forest (1.29 against 1.42 on the Top farm), a smaller
+share of the fine earth is solid and more is pore space — and the extra space
+is in the band that drains away, not the band plants hold: the plant band is
+34–35 mm in every part while the draining band runs from 65 to 79 mm.
+
+Against reference soils predicted from texture, every farm-part water band
+sits between a sand and a loam. The farm columns are mapped from SLGA (TERN and
+CSIRO, CC BY) and are modelled layers, not measurements; the reference soils
+use the Saxton & Rawls (2006) equations at 2% organic matter. The −8 MPa
+fungal limit is a working assumption, and bare ground is not yet mapped.
+
 ## How soil carbon influences soil water properties
 
 Carbon enters as litter on the surface and through living roots — exudates,
