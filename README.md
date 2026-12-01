@@ -68,14 +68,16 @@ aggregates, and the carbon locked inside them is physically protected.
 Aggregated clay behaves like a coarser soil, with more mid-sized pores and
 faster drainage, so the lever is largest where percolation is the constraint.
 Structural quality has been tied to a carbon-to-clay ratio near 1:10 (Dexter
-et al. 2008; Johannes et al. 2017). The working hypothesis is that protected
-carbon is as tough as wood — lost to tillage or overgrazing, kept under
-undisturbed perennials — so it is a management setting in the model, not a
-fixed decay rate.
+et al. 2008; Johannes et al. 2017). The working hypothesis mirrors timber
+durability classes: protected carbon is as tough as wood and persists unless
+disturbed — lost to tillage or overgrazing, kept under undisturbed perennials
+— so it is a management setting in the model, not a fixed decay rate.
 
 No study we found partitions water retention among these fractions, so the
 third link is a hypothesis. `CarbonEffect` applies one undivided retention
-term today, and a percolation rate is not yet implemented.
+term today. A percolation rate is not yet implemented; it will use Campbell's
+conductivity law, K = Ks (θ/θs)^(2b+3), to match TerraSim2 (Bittelli et al.
+2015).
 
 ## Organic carbon cuts both ways
 
@@ -163,6 +165,11 @@ consequential; water drop penetration time on field-moist samples under litter
 and under adjacent grass, repeated through a drying cycle, is the measurement
 that would fix it.
 
+Ground cover type — tree litter, grass or bare ground — and its change through
+time are not yet mapped; bare ground currently sits inside the non-tree share.
+Sentinel-2 time series through PaddockTS (Burley et al. 2026) are the intended
+source.
+
 ## Install
 
 ```bash
@@ -186,3 +193,5 @@ pytest
 - Razzaghi, F., Obour, P.B. & Arthur, E. (2020). Does biochar improve soil water retention? A systematic review and meta-analysis. *Geoderma*. doi:10.1016/j.geoderma.2019.114055
 - Dexter, A.R. et al. (2008). Complexed organic matter controls soil physical properties. *Geoderma*. doi:10.1016/j.geoderma.2008.01.022
 - Johannes, A. et al. (2017). Optimal organic carbon values for soil structure quality of arable soils. Does clay content matter? *Geoderma*. doi:10.1016/j.geoderma.2017.04.021
+- Bittelli, M., Campbell, G.S. & Tomei, F. (2015). *Soil Physics with Python*. Oxford University Press.
+- Burley, J.T. et al. (2026). PaddockTS: paddock-level satellite time series analysis of agroecosystem dynamics. *EarthArXiv* preprint. https://eartharxiv.org/repository/view/14760/
