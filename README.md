@@ -38,6 +38,45 @@ p.room_mm("field_capacity")   # 38.0 mm — wet winter profile
 p.plant_store_mm()            # 19.4 mm — what AWC alone would have told you
 ```
 
+## How soil carbon influences soil water properties
+
+Carbon enters as litter on the surface and through living roots — exudates,
+fine roots and fungal hyphae. It acts on water in three places.
+
+![Carbon inputs, the three measured fractions, and what each does to water](docs/soil_carbon_fractions_water.png)
+
+*Solid coloured arrows are measured directly; dashed arrows are proposed.*
+
+**1. Litter regulates infiltration.** Litter sets how fast rain gets in: it
+stores water, shields the surface from sealing, and sheds water when dry.
+Eucalypt reforestation induced repellency within 5–8 years with no difference
+in soil carbon content (Walden et al. 2015), so the effect belongs to the
+ground cover — tree litter, grass or bare ground — and not to the carbon
+stock. See `LitterLayer` and `RepellencyModel` below.
+
+**2. Particulate organic matter is a sponge, most useful in sand.** Free
+particles (POM) hold water in their own fine pores: buried residue fragments
+reached 60–220% water content by drawing on the surrounding soil, more so
+where large pores dominate (Kravchenko et al. 2017). POM decomposes, so the
+sponge lasts only while it is resupplied. Biochar sits in the same size class
+and does not decompose; across trials it raised plant-available water by 45%
+in coarse soils against 14% in fine (Razzaghi et al. 2020).
+
+**3. Aggregation improves structure and percolation, most important in clay.**
+Carbon bound to clay and silt (MAOM) binds fine particles into silt-sized
+aggregates, and the carbon locked inside them is physically protected.
+Aggregated clay behaves like a coarser soil, with more mid-sized pores and
+faster drainage, so the lever is largest where percolation is the constraint.
+Structural quality has been tied to a carbon-to-clay ratio near 1:10 (Dexter
+et al. 2008; Johannes et al. 2017). The working hypothesis is that protected
+carbon is as tough as wood — lost to tillage or overgrazing, kept under
+undisturbed perennials — so it is a management setting in the model, not a
+fixed decay rate.
+
+No study we found partitions water retention among these fractions, so the
+third link is a hypothesis. `CarbonEffect` applies one undivided retention
+term today, and a percolation rate is not yet implemented.
+
 ## Organic carbon cuts both ways
 
 Carbon raises retention and *causes* water repellency, so it is represented by
@@ -54,9 +93,9 @@ slope of Bagnall et al. (2022).
 **The saturation slope is off by default.** Carbon does raise total porosity,
 mostly by lowering bulk density, and that is much of what the published 0.0295
 coefficient measures across a cross-section of soils. But where saturation is
-derived from a *measured* bulk density — as `from_slga` does from SLGA's `BDW`
-layer — the carbon effect is already inside the measurement, and adding the
-slope on top counts it twice. With porosity held at its measured value, carbon
+derived from a *mapped* bulk density — as `from_slga` does from SLGA's modelled
+`BDW` layer — the carbon effect is already inside that layer, and adding the
+slope on top counts it twice. With porosity held at its mapped value, carbon
 does not add room; it **moves room from the draining band into the holding
 band**, about 1.44 mm per 100 mm per 1% carbon.
 
@@ -143,3 +182,7 @@ pytest
 - Fukumasu, J. et al. (2022). Relations between soil organic carbon content and the pore size distribution for an arable topsoil. *EJSS*. doi:10.1111/ejss.13212
 - Blanchy, G. et al. (2023). Impacts of soil management and climate on saturated and near-saturated hydraulic conductivity (OTIM). *HESS*. doi:10.5194/hess-27-2703-2023
 - Saxton, K.E. & Rawls, W.J. (2006). Soil water characteristic estimates by texture and organic matter. *SSSAJ*. doi:10.2136/sssaj2005.0117
+- Kravchenko, A.N. et al. (2017). Hotspots of soil N2O emission enhanced through water absorption by plant residue. *Nature Geoscience*. doi:10.1038/ngeo2963
+- Razzaghi, F., Obour, P.B. & Arthur, E. (2020). Does biochar improve soil water retention? A systematic review and meta-analysis. *Geoderma*. doi:10.1016/j.geoderma.2019.114055
+- Dexter, A.R. et al. (2008). Complexed organic matter controls soil physical properties. *Geoderma*. doi:10.1016/j.geoderma.2008.01.022
+- Johannes, A. et al. (2017). Optimal organic carbon values for soil structure quality of arable soils. Does clay content matter? *Geoderma*. doi:10.1016/j.geoderma.2017.04.021
