@@ -47,6 +47,10 @@ level and store nothing; the rest is fine earth, split into soil solids and
 four water bands. Ground cover sits on top and sets the intake rate;
 percolation leaves below.
 
+Soil thickness is SLGA depth of soil. It is at least 0.37 m everywhere on the
+title (part medians 0.70, 0.43, 0.52 and 0.48 m), so the whole 300 mm column
+is soil and rock fragments and no bedrock is counted.
+
 The farm parts differ subtly, and mostly through bulk density. Where it is
 lower, as in the Upper forest (1.295 against 1.415 on the Top farm), a smaller
 share of the fine earth is solid and more is pore space — and the extra space
@@ -58,6 +62,18 @@ sits between a sand and a loam. The farm columns are mapped from SLGA (TERN and
 CSIRO, CC BY) and are modelled layers, not measurements; the reference soils
 use the Saxton & Rawls (2006) equations at 2% organic matter. The −8 MPa
 fungal limit is a working assumption, and bare ground is not yet mapped.
+
+![The water bands, solids, infiltration and percolation mapped across the Avonside title](docs/avonside_water_parts_maps.png)
+
+The same column mapped across the title. The water bands and the percolation
+rate come from 90 m SLGA cells, so they vary in blocks: the draining band from
+59 to 82 mm, the plant band from 32 to 38 mm, and saturated conductivity from
+26 to 75 mm/h. Panels a to d add to 300 mm in every pixel.
+
+Infiltration is the percolation rate reduced under tree litter, by 1 − 0.55 ×
+tree fraction on a 10 m tree-cover grid. That factor is a placeholder: the
+0.45 under full canopy is a guess, to be replaced by ground cover type from
+Sentinel-2 (see Status). Ground cover is mapped on 80% of the title.
 
 ## How soil carbon influences soil water properties
 
@@ -177,6 +193,10 @@ gradient — deliberately not landscape position, because at Avonside thick soil
 occurs in small valleys both on the ridge farm and down by the creek.
 Anchoring maps the index's percentiles onto observed depths, so only its rank
 order is trusted. Replace the anchors with probed depths when they exist.
+
+The Avonside water column above does not use it. The anchors there were a few
+field impressions, too weak a link to carry the result, so the column takes
+SLGA depth of soil instead. The module is for sites with probed depths.
 
 ## Status
 
