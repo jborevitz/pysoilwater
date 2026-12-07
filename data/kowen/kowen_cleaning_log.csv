@@ -1,0 +1,8 @@
+item,value
+source_rows_read,308591
+channel_shift_rows_masked,554
+probes_dropped_never_usable,2
+rows_before_first_probe_reading_dropped,1797
+isolated_single_reading_spikes_masked,51
+soil_temperature_out_of_range_masked,7
+weather_station_first_reading,2023-06-30 12:05:00

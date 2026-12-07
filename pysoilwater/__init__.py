@@ -16,6 +16,9 @@ evidence and fail in different ways:
     the rate-limiting mechanism carbon makes *worse*.
 :mod:`pysoilwater.thickness`
     Soil thickness from a terrain index anchored to field classes.
+:mod:`pysoilwater.probes`
+    Cleaning multi-depth probe exports into daily observations. Needs pandas
+    and is not imported here; ``from pysoilwater import probes``.
 
 Surface routing lives in ``pychannelform``; earthworks design lives in
 ``pylandstore``.

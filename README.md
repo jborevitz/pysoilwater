@@ -198,6 +198,87 @@ The Avonside water column above does not use it. The anchors there were a few
 field impressions, too weak a link to carry the result, so the column takes
 SLGA depth of soil instead. The module is for sites with probed depths.
 
+## Soil moisture sensors: what to buy and where to put them at Avonside
+
+Everything above is mapped or modelled; nothing on the property measures soil
+water yet. The checks on two real sensor networks in
+[`docs/soil_sensors.md`](docs/soil_sensors.md) set the rules below: probes
+that never reported for years, a whole winter lost to an outage, a shallow
+sensor that may be out of the ground, and rain lost during outages.
+
+### What to measure
+
+1. **Water content in the top 30 cm.** That is where the soil is and where
+   the models hold water. SLGA puts the median soil depth at 0.43 to 0.70 m
+   across the four farm parts, and field observation puts ridges under 10 cm,
+   so a 60 or 90 cm probe will not seat in much of the property.
+2. **Water potential at one depth.** It says whether the water is available
+   to plants without a soil-specific calibration. The usual field sensor
+   (METER TEROS 21) is specified to ±(10% + 2 kPa) only between about −9 and
+   −100 kPa and is not well calibrated beyond, so it cannot test the −1.5
+   against −8 MPa question. Predawn leaf water potential in late summer can.
+3. **Rain at the sensors**, on the same logger, with power that lasts through
+   winter nights.
+
+### Which sensors
+
+| Where | Sensor | Why | Watch for |
+|---|---|---|---|
+| Thick soil: Top farm small valleys, the flats near Eva's pond | Multi-depth capacitance probe, such as the Sentek Drill & Drop used at Kowen | One hole, several depths, wireless | It needs a clean auger hole to its full length. Air gaps and stones beside the probe are the largest error source for any dielectric sensor. |
+| Shallow or stony soil: ridges, Upper forest, Northerly woodland | Single TDR sensors pushed horizontally into the face of a small pit at about 5 and 15 cm, or to refusal; for example Acclima TDR-315N | Undisturbed soil, no backfill; ±2% of full scale, and within ±1% up to a bulk conductivity of 3000 µS/cm, per its datasheet | A pit per station; record the depth of refusal |
+| Every station, for model comparison | Optionally one vertical 30 cm rod reflectometer (Campbell CS616-type, as OzNet uses for its 0–30 cm layer) | Reads the 0–30 cm average directly, the same layer as TerraSim2's store and OzNet's | Needs a site calibration |
+| One depth per station | TEROS 21 water potential at about 15 cm | Plant availability without calibration | Accurate only on the wet side; see above |
+
+Good installation matters more than the brand: in the field, good-quality
+probes perform alike and all of them gain from a site calibration.
+
+### Installation, learned from Kowen
+
+- **Seat probes flush and measure the top.** Record the probe top's height
+  above ground, the GPS position, the depth to refusal and to the colour
+  change, and a photo of the pit face with a scale. These fill `depth_offset`,
+  `lat` and `lon` in the `Sensor` class.
+- **Take cores for a calibration.** Gravimetric water content and bulk density
+  at installation, and again on a wet and a dry visit, give each sensor its
+  gain and offset.
+- **Size the power for winter nights.** At Kowen 85 to 96% of short outages
+  started overnight, and the whole site was silent from April to October 2025.
+- **Check monthly.** Two of Kowen's eight probes returned nothing for years
+  before anyone noticed. `pysoilwater.probes` and the checklist in
+  [`docs/soil_sensors.md`](docs/soil_sensors.md) do the checks.
+
+### Where to put them
+
+Place sensors in pairs that test a prediction, not one per paddock.
+
+1. **Above and below one contour line**, about 5 to 10 m on each side,
+   installed before the line is dug and kept through at least one summer of
+   storms afterwards. This is the direct test of the works. The Jacob's Creek
+   headwaters, where the logs on contour shed no runoff in the 60 mm/h burst,
+   is the obvious first line.
+2. **Upper against lower slope** in the same farm part and cover. At Kowen,
+   two probes 20 m apart on one slope differ by a factor of about two in
+   seasonal range, so any comparison between treatments or farm parts has to
+   hold slope position fixed.
+3. **Tree litter against grass** on the same slope, for water repellency.
+   After the 10 mm storm the soil under ribbon gum bark was dry while the
+   grass took the rain.
+4. **One station in each farm part** to span the soils: a Top farm valley
+   (thick black topsoil), the Upper forest (rock near the surface; shallow
+   single sensors only), the Northerly woodland (auger first: the post-hole
+   digger stops on an older layer), and the flats by Eva's pond, the dieback
+   reference, beside a piezometer.
+
+Six stations cover the three pairs; adding the farm-part stations, some of
+which can double as pair members, makes eight to ten. Keep each sensor in its
+own 10 m model cell and away from tracks, the house pad, fill and the swale
+itself, unless the swale is what is being measured.
+
+The cleaned Kowen record is in [`data/kowen`](data/kowen/README.md), built by
+`scripts/build_kowen_daily.py`. A `Sensor` class for TerraSim2, for
+calibrating the model against probe networks such as OzNet, is in
+[`contrib/terrasim2`](contrib/terrasim2/README.md).
+
 ## Status
 
 Calibration is thin and the package says so in its docstrings. The repellency
@@ -214,7 +295,8 @@ source.
 ## Install
 
 ```bash
-pip install -e ".[test]"
+pip install -e ".[test]"          # the soil column
+pip install -e ".[probes,test]"   # plus probe-export cleaning (needs pandas)
 pytest
 ```
 
@@ -236,3 +318,8 @@ pytest
 - Johannes, A. et al. (2017). Optimal organic carbon values for soil structure quality of arable soils. Does clay content matter? *Geoderma*. doi:10.1016/j.geoderma.2017.04.021
 - Bittelli, M., Campbell, G.S. & Tomei, F. (2015). *Soil Physics with Python*. Oxford University Press.
 - Burley, J.T. et al. (2026). PaddockTS: paddock-level satellite time series analysis of agroecosystem dynamics. *EarthArXiv* preprint. https://eartharxiv.org/repository/view/14760/
+- METER Group. *The researcher's complete guide to soil moisture* (air gaps from poor installation as the largest threat to accuracy). https://metergroup.com/education-guides/the-researchers-complete-guide-to-soil-moisture/
+- METER Group. TEROS 21 soil water potential sensor, specifications. https://metergroup.com/products/teros-21/
+- Acclima. True TDR-315N data sheet. https://acclima.com/tdr-315n-sdi-12-soil-moisture-sensor-data-sheet/
+- Environmental Biophysics. *Capacitance vs. TDR: why it may be missing the point*, part 2 (field accuracy and installation in rocky soils). https://environmentalbiophysics.org/tdr-capacitance-missing-point-part-two/
+- OzNet. *Soil moisture and meteorological observations from the Murrumbidgee catchment* (sensor layout 0–5, 0–30, 30–60 and 60–90 cm). https://www.oznet.org.au/documentation/Soil_Moisture_Meteorological_Observation_of_Murrumbidgee_Catchment.pdf

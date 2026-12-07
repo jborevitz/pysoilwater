@@ -13,6 +13,7 @@ authors = [{name = "Justin Borevitz"}]
 
 [project.optional-dependencies]
 test = ["pytest>=7"]
+probes = ["pandas>=2"]
 
 [tool.setuptools.packages.find]
 include = ["pysoilwater*"]
