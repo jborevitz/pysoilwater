@@ -279,6 +279,26 @@ The cleaned Kowen record is in [`data/kowen`](data/kowen/README.md), built by
 calibrating the model against probe networks such as OzNet, is in
 [`contrib/terrasim2`](contrib/terrasim2/README.md).
 
+## Pasture growth and harvest: DAESim2 coupling
+
+[`contrib/daesim_pasture`](contrib/daesim_pasture/README.md) runs the
+DAESim2-Plant model (Norton et al., commit `4aa6858`) as a perennial Monaro
+pasture over a two-layer soil water bucket, with SILO weather for 2010–2024 at
+Nimmitabel, Cooma and Bombala. Harvest rules cut at bolting, on cumulative
+VPD stress, at a height ("3 beer cans down to 1"), on fixed dates, or take
+only the cured dry matter late in summer. It answers two questions for this
+package: how much biomass can come off each year for biochar before soil
+carbon inputs fall too far, and whether defoliation in spring leaves more
+water in the profile for summer or drains more summer rain below the grass
+root zone to trees. Its first answers, in
+[its report](contrib/daesim_pasture/REPORT.md): about 35–40% of above-ground
+growth can be taken while keeping 70% of the uncut soil carbon input, and
+on the intensive site, holding the sward at LAI 1 from October to January
+leaves about 32 mm more plant available water on 1 February on average, and
+drains 47 mm more below the root zone from December to March in years over
+800 mm, but gains only about 3 mm in dry years. The model is uncalibrated for pasture and overpredicts yield, so the
+results compare rules rather than predict tonnes.
+
 ## Status
 
 Calibration is thin and the package says so in its docstrings. The repellency
@@ -316,6 +336,8 @@ pytest
 - Razzaghi, F., Obour, P.B. & Arthur, E. (2020). Does biochar improve soil water retention? A systematic review and meta-analysis. *Geoderma*. doi:10.1016/j.geoderma.2019.114055
 - Dexter, A.R. et al. (2008). Complexed organic matter controls soil physical properties. *Geoderma*. doi:10.1016/j.geoderma.2008.01.022
 - Johannes, A. et al. (2017). Optimal organic carbon values for soil structure quality of arable soils. Does clay content matter? *Geoderma*. doi:10.1016/j.geoderma.2017.04.021
+- Norton, A. et al. DAESim2-Plant: a daily ecosystem and crop simulation model. https://github.com/NortonAlex/DAESIM (commit 4aa6858)
+- Lin, Y.-S. et al. (2015). Optimal stomatal behaviour around the world. *Nature Climate Change*. doi:10.1038/nclimate2550
 - Bittelli, M., Campbell, G.S. & Tomei, F. (2015). *Soil Physics with Python*. Oxford University Press.
 - Burley, J.T. et al. (2026). PaddockTS: paddock-level satellite time series analysis of agroecosystem dynamics. *EarthArXiv* preprint. https://eartharxiv.org/repository/view/14760/
 - METER Group. *The researcher's complete guide to soil moisture* (air gaps from poor installation as the largest threat to accuracy). https://metergroup.com/education-guides/the-researchers-complete-guide-to-soil-moisture/
