@@ -103,3 +103,39 @@ Tested at both sites against no cut, 2012–2024 seasons, with the same model se
 - **Dry years have little to save.** In years under 600 mm, the intensive gain at 1 January is only +3 mm and summer drainage falls.
 - **Little effect in the extensive zone.** Its summer canopy is already near LAI 1 and the soil is shallow.
 - **Mulch.** If the cut material, or the biochar, stays on the surface as mulch, part of the extra soil evaporation could be avoided. That is not modelled.
+
+## Late dry harvest and the "3 cans to 1 can" rule
+
+Two more rules, at both sites (intensive in the 12 t setting, Vcmax 11.5e-6; file `late_and_cans_rules.csv`, years 2012–2024, model scale, differences against the uncut run):
+
+- **Late dry harvest.** The sward is left to bolt and cure, and only the standing dead is taken, on 1 February or 1 March. Green leaf and stem are not touched.
+- **3 cans to 1.** The sward is cut whenever LAI reaches 3, about three beer cans high, and cut down to LAI 1, about one can. The trigger is LAI 2, cut to 0.7, at the extensive site. Cuts are at least 14 days apart. A variant adds a 1 March clean-up cut.
+
+| site | rule | offtake t DM/ha | green leaf | cuts/yr | soil C input % of uncut | net biochar t CO2/ha/yr | PAW 1 Feb, mm | drainage/yr, mm (dry / other years) | shutdown days |
+|---|---|---|---|---|---|---|---|---|---|
+| intensive | late, dead only, 1 Mar | 2.7 | 0 | 1 | 80 | 1.4 | 0 | 0 / 0 | 0 |
+| intensive | late, dead only, 1 Feb | 3.0 | 0 | 1 | 89 | 1.5 | −1.5 | −30 / −22 | +0.6 |
+| intensive | drought trigger (earlier) | 3.0 | 0 | 0.9 | 91 | 1.5 | −4 | −31 / −27 | +0.7 |
+| intensive | 3 cans to 1 | 6.5 | 3.3 | 3.2 | 38 | 1.5 | +19 (dry +2) | −15 / +53 | −6.2 |
+| intensive | 3 cans to 1, + 1 Mar | 7.2 | 3.4 | 4.1 | 30 | 1.8 | +20 (dry +1) | −10 / +54 | −6.9 |
+| intensive | bolting + drought (earlier) | 7.3 | 1.4 | 2.9 | 55 | 3.0 | −12 | −30 / −8 | +4.5 |
+| extensive | late, dead only, 1 Mar | 1.9 | 0 | 1 | 81 | 0.9 | 0 | 0 / 0 | 0 |
+| extensive | 3 cans to 1 | 4.3 | 2.0 | 3.0 | 36 | 1.1 | +10 (dry +5) | +6 / +25 | −5.9 |
+
+Dry years are the driest third of seasons, July to June: up to 654 mm at Nimmitabel and 516 mm at Cooma.
+
+**Late harvest is essentially the default.** A 1 March harvest of cured material changes nothing in the model's water or growth. All it does is take the standing dead that would otherwise fall as litter. It removes 2.7 t (intensive) or 1.9 t (extensive) of dry biomass at model scale and keeps 80% of the uncut soil carbon input. That makes it close to the earlier drought-trigger runs. It saves no water, because the sward has already used the water by the time it cures.
+
+**"3 cans to 1" does save water, but mostly in wet years.**
+
+- Compared with uncut, it leaves 30 mm more plant-available water on 1 January and 19 mm more on 1 February (intensive), and 12 and 10 mm more at the extensive site.
+- It gives about 6 fewer days of photosynthetic shutdown.
+- It drains 53 mm more a year below the root zone in average and wet years (25 mm extensive). That is the water that could reach trees.
+- In the dry third of years the gain is only 1–5 mm on 1 February.
+- It takes twice the biomass of a late harvest, but half of that is green leaf. Soil carbon input falls to 36–38% of uncut, and growth falls 1.6–1.8 t.
+
+On net biochar carbon, the rules land in this order: bolting plus drought trigger (3.0 t CO2/ha/yr), 3 cans plus 1 March (1.8), and then 3 cans, late harvest and drought trigger (all about 1.5).
+
+**The trade-off in a sentence.** Short, frequent grazing banks spring water for summer and for deep drainage in normal and wet years. In a drought year the grass is water-limited whatever you do, and letting it cure and harvesting the dry matter late costs nothing. That points to a combined rule: graze 3 cans to 1 through a wet spring, and once it turns dry, stop cutting, let it hay off, and take the cured biomass for char in late summer.
+
+The model has no N or P limitation, no trampling, and no species shift under frequent defoliation, so the growth penalty of frequent cutting is likely understated.
