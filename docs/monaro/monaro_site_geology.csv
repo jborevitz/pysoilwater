@@ -1,0 +1,7 @@
+site,lon,lat,nsw_unit,suite,lithology,unit_age_Ma,map_1500k,pH_0_30,sand_pct,K_pct,Th_ppm,regolith_m,soil_m,elev_m
+Quarry,148.8472,-36.3424,Abercrombie Formation,Adaminaby Group,Sandstone,479.9 Ma to 458.4 Ma,Ordovician sedimentary rocks,5.38,67,1.39,12.3,1.56,0.59,906
+Avonside,148.7182,-36.4389,Bullenbalong Granodiorite,Bullenbalong Suite,Granodiorite,427.4 Ma to 393.3 Ma,Silurian IS transitional-type granite,5.21,72,2.25,18.3,5.8,0.64,1173
+Berridale,148.828,-36.365,Dalgety Granodiorite,Dalgety Suite,Granite,427.4 Ma to 419.2 Ma,Silurian IS transitional-type granite,5.71,62,1.72,12.6,15.53,2.06,860
+Jindabyne,148.624,-36.416,Jindabyne Tonalite,Jindabyne Suite,Tonalite,427.4 Ma to 393.3 Ma,Silurian I-type granites,5.96,67,1.66,10.6,2.5,0.55,921
+Dalgety,148.833,-36.503,Dalgety Granodiorite,Dalgety Suite,Granite,427.4 Ma to 419.2 Ma,Silurian IS transitional-type granite,5.51,71,2.15,20.0,7.68,0.66,752
+Cooma,149.126,-36.235,Cooma Granodiorite,Cooma Suite,Granite,427.4 Ma to 419.2 Ma,Silurian I-type granites,5.97,63,2.08,15.5,6.76,0.54,793

@@ -91,7 +91,8 @@ Berridale window, which fits fresh rock close to the surface.
 
 ## Sites
 
-The mapped unit and SLGA values at each site:
+`monaro/monaro_site_geology.csv` lists the mapped unit and SLGA values at each
+site, with coordinates:
 
 | Site | Mapped unit | Rock | pH 0–30 cm | Regolith (m) |
 |---|---|---|---|---|
