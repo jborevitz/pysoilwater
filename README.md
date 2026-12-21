@@ -4,6 +4,10 @@ The soil water column for landscape rehydration modelling: how much room a
 profile has for a storm, how fast water can get into it, and how both change
 with organic carbon and with how wet the soil already was.
 
+> **Monaro soils and rocks:** maps of acid granitic soils (pH below 5.5),
+> geology, regolith depth and the basalt edge near Berridale are in
+> [docs/monaro_soils.md](docs/monaro_soils.md).
+
 Surface routing lives in [pychannelform](https://github.com/jborevitz/pychannelform).
 Earthworks design — contours, weirs, ponds, walking trails — lives in
 [pylandstore](https://github.com/jborevitz/pylandstore). This package is the
