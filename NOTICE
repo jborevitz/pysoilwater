@@ -1,0 +1,11 @@
+The MIT licence in LICENSE covers the code and original text in this repository.
+
+It does NOT cover:
+
+- data/kowen/ and the docs/kowen_*.png figures made from it: field measurements
+  from the Kowen Forest trial. Ask before reusing them; the terms are set by the
+  trial's owners. See data/kowen/README.md.
+- Maps and tables made from other people's data: docs/monaro/ and the
+  docs/avonside_*.png maps. These draw on the Soil and Landscape Grid of
+  Australia (TERN and CSIRO, CC BY 4.0) and, for docs/monaro/, Geological Survey
+  of NSW mapping. Those sources keep their own terms. See docs/monaro_soils.md.
