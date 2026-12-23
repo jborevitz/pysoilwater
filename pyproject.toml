@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Soil water column for landscape rehydration: three-band retention, thickness and infiltration mosaics, organic-carbon adjustment, moisture-dependent repellency"
 readme = "README.md"
 requires-python = ">=3.10"
+license = {text = "MIT"}
 dependencies = ["numpy>=1.24"]
 authors = [{name = "Justin Borevitz"}]
 

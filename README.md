@@ -327,3 +327,7 @@ pytest
 - Acclima. True TDR-315N data sheet. https://acclima.com/tdr-315n-sdi-12-soil-moisture-sensor-data-sheet/
 - Environmental Biophysics. *Capacitance vs. TDR: why it may be missing the point*, part 2 (field accuracy and installation in rocky soils). https://environmentalbiophysics.org/tdr-capacitance-missing-point-part-two/
 - OzNet. *Soil moisture and meteorological observations from the Murrumbidgee catchment* (sensor layout 0–5, 0–30, 30–60 and 60–90 cm). https://www.oznet.org.au/documentation/Soil_Moisture_Meteorological_Observation_of_Murrumbidgee_Catchment.pdf
+
+## Licence
+
+Code and original text are [MIT](LICENSE). The Kowen Forest trial data, and maps made from third-party data, are not: see [NOTICE](NOTICE).
